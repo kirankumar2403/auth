@@ -4,13 +4,19 @@ const path = require("path");
 function runTracker() {
   const scriptPath = path.join(__dirname, "app.py");
 
+  console.log("Starting Python price tracker...");
+
   const python = spawn("python", [scriptPath], {
-    stdio: "inherit",   // 👈 print directly into VS Code terminal
+    stdio: "inherit",
     shell: true,
   });
 
   python.on("close", (code) => {
-    console.log(`app.py exited with code: ${code}`);
+    console.log(`Python tracker exited with code: ${code}`);
+  });
+
+  python.on("error", (err) => {
+    console.error("Failed to start Python tracker:", err);
   });
 }
 
